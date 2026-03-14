@@ -1,0 +1,49 @@
+{
+  "name": "express-schematic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "schematics": "./schematics/collection.json",
+  "scripts": {
+    "build:schematics": "tsc -p tsconfig.schematics.json && cpx \"schematics/**/files/**\" dist/schematics",
+    "generate": "schematics .:resource --no-dry-run",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --exec ts-node -r tsconfig-paths/register src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typeorm": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js  -d ./src/database/data-source.ts",
+    "migration:new": "npm run typeorm migration:create -- -n",
+    "migration:gen": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:generate ./src/database/migrations -d ./src/database/data-source.ts -- -n",
+    "rollback": "npm run typeorm migration:revert",
+    "migrate": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js migration:run -d ./src/database/data-source.ts",
+    "migrate:fresh": "ts-node -r tsconfig-paths/register ./node_modules/typeorm/cli.js schema:drop -d ./src/database/data-source.ts",
+    "seed": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run -d src/database/data-source.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@angular-devkit/core": "^21.2.1",
+    "@angular-devkit/schematics": "^21.2.1",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "install": "^0.13.0",
+    "npm": "^11.11.0",
+    "pg": "^8.20.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.28",
+    "typeorm-extension": "^3.9.0"
+  },
+  "devDependencies": {
+    "@angular-devkit/schematics-cli": "^21.2.1",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.3.5",
+    "cross-env": "^10.1.0",
+    "nodemon": "^3.1.14",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  }
+}
